@@ -6,7 +6,7 @@ const redirectsFile = new URL("./src/data/redirects.json", import.meta.url);
 const redirects = existsSync(redirectsFile) ? JSON.parse(readFileSync(redirectsFile, "utf-8")) : {};
 
 export default defineConfig({
-  site: "https://senlab.fyapeng.com",
+  site: "https://senlab.sencium.org",
   trailingSlash: "always",
   redirects,
   vite: { plugins: [localApi()] },
