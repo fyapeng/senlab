@@ -36,10 +36,10 @@ const JN: Record<string, string> = { AER: "AER", JPE: "JPE", QJE: "QJE", RES: "R
 
 const columns = [
   { id: "journals", title: "五大期刊", sub: sinceLabel, items: j5, far: j5Far, known: F.journals?.in_library || [], controls: true,
-    src: "Top 5 Journals", href: "https://fyapeng.com/top5papers/",
+    src: "Top 5 Journals", href: "https://top5papers.fyapeng.com/",
     after: `（AER、JPE、QJE、REStud、Econometrica）${F.journals?.updated ? `，更新于 ${F.journals.updated}` : ""}` },
   { id: "nber", title: "NBER 本周", sub: F.batch_date || "", items: nber, far: nberFar, known: F.in_library || [], controls: false,
-    src: "NBER Weekly", href: "https://fyapeng.com/nber/", after: "" },
+    src: "NBER Weekly", href: "https://nber.fyapeng.com/", after: "" },
 ];
 ---
 <Layout title="前沿" active="frontier">

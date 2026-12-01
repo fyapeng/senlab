@@ -2,7 +2,7 @@
 
 付亚鹏的个人文献库网站，以健康经济学、产业组织与公共经济学为主。每篇文献都有依据全文写成的中文简介（标注原文页码）、道法势术器评分与读书笔记，文献之间按库内引用和内容相近连成一张星图。
 
-**网址：<https://fyapeng.com/senlab/>**
+**网址：<https://senlab.fyapeng.com/>**
 
 ## 能看到什么
 
@@ -18,7 +18,7 @@
 
 ## 数据从哪里来
 
-书目来自 Zotero，摘要、参考文献与被引来自 OpenAlex、Crossref 和 Semantic Scholar；文献网络、星宿和中心度由程序计算，星宿由人工划定。前沿数据来自两个姊妹项目：[NBER Weekly](https://fyapeng.com/nber/) 与 [Top 5 Journals](https://fyapeng.com/top5papers/)。实验室生成层由 DeepSeek 依据本库公开内容写成，页面上标明「AI 生成」、模型与日期。
+书目来自 Zotero，摘要、参考文献与被引来自 OpenAlex、Crossref 和 Semantic Scholar；文献网络、星宿和中心度由程序计算，星宿由人工划定。前沿数据来自两个姊妹项目：[NBER Weekly](https://nber.fyapeng.com/) 与 [Top 5 Journals](https://top5papers.fyapeng.com/)。实验室生成层由 DeepSeek 依据本库公开内容写成，页面上标明「AI 生成」、模型与日期。
 
 简介与笔记是个人阅读记录，评分是个人判断；引用请回到原文。
 
@@ -30,5 +30,5 @@
 
 ```bash
 npm ci
-npm run dev    # http://localhost:4321/senlab/
+npm run dev    # http://localhost:4321/
 ```

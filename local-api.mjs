@@ -1,5 +1,5 @@
 // Vite dev-server plugin with local-only endpoints, active in `astro dev` only (never in the built site):
-//   POST /senlab/_local/rate  {id, ratings}    -> rewrite `ratings:` in content/papers/<id>.md
+//   POST /_local/rate  {id, ratings}    -> rewrite `ratings:` in content/papers/<id>.md
 // After a write the site data is re-exported so the page shows the new values.
 import fs from "node:fs";
 import path from "node:path";
