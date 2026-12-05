@@ -3,8 +3,21 @@ import "../styles/global.css";
 import meta from "../data/meta.json";
 
 interface Props { title?: string; active?: string; overlay?: boolean; description?: string }
-const { title, active = "", overlay = false, description = "SenciumLab · 申椿文献库：文献星图、排行、详细简介与读书笔记。" } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const { title, active = "", overlay = false, description = "申椿文献库：文献星图、排行、详细简介与读书笔记。" } = Astro.props;
+const siteTitle = "申椿文献库 · Sencium Literature Lab";
+const pageTitle = title ? `${title} · ${siteTitle}` : siteTitle;
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://senlab.sencium.org").toString();
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://senlab.sencium.org/#website",
+  "url": "https://senlab.sencium.org/",
+  "name": siteTitle,
+  "description": "申椿文献库：文献星图、排行、详细简介与读书笔记。",
+  "inLanguage": "zh-CN",
+  "publisher": { "@id": "https://sencium.org/#organization" },
+});
 const nav = [
   ["map", "星图", ""],
   ["rank", "文库", "rank/"],
@@ -18,9 +31,22 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} · SenciumLab` : "SenciumLab · 文献星图"} · 申椿</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#141413" />
+    <meta property="og:site_name" content="申椿 Sencium" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://senlab.sencium.org/brand/icon-512.png" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={`${base}brand/favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="48x48" href={`${base}brand/favicon-48x48.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}brand/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}site.webmanifest`} />
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <header class:list={["topbar", { overlay }]}>
@@ -41,13 +67,14 @@ const nav = [
   <div class="sn-inner">
     <a class="sn-brand" href="https://sencium.org/">申椿主站</a>
     <div class="sn-links">
-        <a href="https://senecon.sencium.org/">申椿学堂</a>
+        <a href="https://ocw.sencium.org/">申椿学堂</a>
         <a href="https://methods.sencium.org/">实证方法</a>
         <a href="https://ume.sencium.org/">理解现代经济学</a>
         <a href="https://healthecon.sencium.org/">健康经济学</a>
         <a href="/" aria-current="location">SenLab 文献库</a>
         <a href="https://nber.sencium.org/">NBER Weekly</a>
         <a href="https://top5papers.sencium.org/">Top5 论文</a>
+        <a href="https://med.sencium.org/">诊疗手册</a>
         <a href="https://senecon-see.sencium.org/">结构估计导论</a>
         <a href="https://senecon-ote.sencium.org/">最优运输理论</a>
         <a href="https://wechat-editor.sencium.org/">排版工具</a>
