@@ -4,8 +4,8 @@ import meta from "../data/meta.json";
 
 interface Props { title?: string; active?: string; overlay?: boolean; description?: string }
 const { title, active = "", overlay = false, description = "申椿文献库：文献星图、排行、详细简介与读书笔记。" } = Astro.props;
-const siteTitle = "申椿文献库 · Sencium Literature Lab";
-const pageTitle = title ? `${title} · ${siteTitle}` : siteTitle;
+const siteTitle = "申椿文献库 · Sencium Lab";
+const pageTitle = title ? `${title} · 申椿文献库` : siteTitle;
 const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://senlab.sencium.org").toString();
 const jsonLd = JSON.stringify({
